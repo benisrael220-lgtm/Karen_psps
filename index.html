@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine for Karen</title>
+<style>
+body {
+  background: pink;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 100px;
+  font-size: 40px;
+  color: red;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  margin: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: red;
+  color: white;
+}
+
+#noBtn {
+  background: white;
+  color: black;
+  position: absolute;
+}
+
+#secret {
+  display: none;
+  font-size: 28px;
+  color: purple;
+  margin-top: 30px;
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: red;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Karen… will you be my Valentine? ❤️</h1>
+
+<button id="yesBtn">YES!!!</button>
+<button id="noBtn">No 😒</button>
+
+<div id="secret">
+You just made Patrick the happiest person alive 💖
+Happy Valentine’s my love!
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const secret = document.getElementById("secret");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * window.innerWidth + "px";
+  noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  secret.style.display = "block";
+  explodeConfetti();
+});
+
+function explodeConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.background = ["red","white","purple","pink"][Math.floor(Math.random()*4)];
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(confetti);
+  }
+}
+</script>
+
+</body>
+</html>
